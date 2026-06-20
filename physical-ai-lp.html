@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フィジカルAIセミナー 2026 | e-とびあ・かがわ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0a1f5c;
+      --blue: #1a4fd8;
+      --cyan: #00b4d8;
+      --yellow: #f5c518;
+      --white: #ffffff;
+      --light-bg: #f0f6ff;
+      --gray: #666;
+      --section-gap: 80px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      color: #1a1a2e;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a1f5c 0%, #0d3b7a 40%, #1a6fbb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 100px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(0,180,216,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245,197,24,0.08) 0%, transparent 40%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-badge {
+      position: relative;
+      display: inline-block;
+      background: rgba(0,180,216,0.2);
+      border: 1px solid rgba(0,180,216,0.5);
+      color: #7dd8f0;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      padding: 6px 20px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+
+    .hero-catch {
+      position: relative;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: #a8c8f0;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      position: relative;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 60px rgba(0,180,216,0.4);
+    }
+
+    .hero-title span {
+      color: var(--cyan);
+    }
+
+    .hero-year {
+      position: relative;
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      position: relative;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #c0d8f0;
+      margin-bottom: 50px;
+    }
+
+    .hero-date-box {
+      position: relative;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .date-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 20px 32px;
+      text-align: center;
+    }
+
+    .date-card .label {
+      font-size: 0.75rem;
+      color: #7dd8f0;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .date-card .value {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .date-card .value .big {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--yellow);
+    }
+
+    .hero-cta {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 18px 52px;
+      border-radius: 60px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      box-shadow: 0 8px 40px rgba(0,180,216,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 50px rgba(0,180,216,0.65);
+    }
+
+    .hero-cta-note {
+      position: relative;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #90b8d8;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.3; transform: scaleY(0.5); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: var(--section-gap) 20px; }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      padding: 4px 16px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .section-title .accent { color: var(--blue); }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 640px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--light-bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 48px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    .about-robots {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .robot-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--blue);
+    }
+
+    .robot-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #e8f0ff, #c0d4ff);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .robot-info .name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .robot-info .desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* ===== PROGRAM ===== */
+    .program { background: var(--white); }
+
+    .program-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .program-item {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      position: relative;
+    }
+
+    .program-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 64px;
+      bottom: -1px;
+      width: 2px;
+      background: #dde8ff;
+    }
+
+    .program-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(26,79,216,0.3);
+    }
+
+    .program-content {
+      padding: 4px 0 36px 24px;
+      flex: 1;
+    }
+
+    .program-content .time {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .program-content .title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .program-content .note {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* ===== INFO ===== */
+    .info { background: var(--light-bg); }
+
+    .info-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .info-card.full { grid-column: 1 / -1; }
+
+    .info-card .info-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8f0ff;
+    }
+
+    .info-card .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .info-card .info-sub {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #00c853, #00897b);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 900;
+      padding: 4px 20px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== RELATED EVENT ===== */
+    .related {
+      background: linear-gradient(135deg, #fff9e6, #fff3cc);
+      border-top: 4px solid var(--yellow);
+    }
+
+    .related-inner {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .related-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    .related-text .title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .related-text .title .date {
+      color: #c8860a;
+    }
+
+    .related-text .desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy), #1a4fd8);
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: #a8c8f0;
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--yellow), #f0a500);
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 20px 64px;
+      border-radius: 60px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      box-shadow: 0 8px 40px rgba(245,197,24,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 50px rgba(245,197,24,0.55);
+    }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #7090b8;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--white);
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .contact-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: var(--light-bg);
+      border-radius: 20px;
+      padding: 32px 48px;
+    }
+
+    .contact-box .org {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .contact-box .tel {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+    }
+
+    .contact-box .hours {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.8rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card.full { grid-column: 1; }
+      .related-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-date-box { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">e-とびあ・かがわ 主催セミナー</div>
+  <p class="hero-catch">見て、触れて、感じる。AIロボットの現在地。</p>
+  <h1 class="hero-title">フィジカル<span>AI</span><br>セミナー</h1>
+  <div class="hero-year">2026</div>
+  <p class="hero-sub">～ロボットが変える、ビジネスの未来～</p>
+
+  <div class="hero-date-box">
+    <div class="date-card">
+      <div class="label">日時</div>
+      <div class="value">2025年 <span class="big">7月31日（金）</span></div>
+      <div class="value">15:00 ～ 17:00</div>
+    </div>
+    <div class="date-card">
+      <div class="label">会場</div>
+      <div class="value">セトウチアイベース<br>BBスクエア</div>
+    </div>
+    <div class="date-card">
+      <div class="label">参加費</div>
+      <div class="value"><span class="big">無料</span></div>
+    </div>
+  </div>
+
+  <a href="#register" class="hero-cta">今すぐ申し込む（無料）</a>
+  <p class="hero-cta-note">定員30名・先着順｜要事前申込</p>
+
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about">
+  <div class="container">
+    <span class="section-label">ABOUT</span>
+    <h2 class="section-title">フィジカルAIとロボットの<br><span class="accent">最前線を体験する</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          フィジカルAIとロボット技術の最新動向から、ビジネスでの活用方法、導入における課題までをわかりやすく解説します。<br><br>
+          実機デモも交えながら、未来のビジネスを一緒に考えてみませんか？<br><br>
+          今注目の人型ロボット「Unitree G1」と4足歩行ロボット「Unitree Go2」を実際に見て・触れて体験できる貴重な機会です。
+        </p>
+      </div>
+      <div class="about-robots">
+        <div class="robot-card">
+          <div class="robot-icon">🤖</div>
+          <div class="robot-info">
+            <div class="name">Unitree G1</div>
+            <div class="desc">人型ロボット｜最新の人型AIロボット。自然な動きと高い汎用性を実現。</div>
+          </div>
+        </div>
+        <div class="robot-card">
+          <div class="robot-icon">🐕</div>
+          <div class="robot-info">
+            <div class="name">Unitree Go2</div>
+            <div class="desc">4足歩行ロボット｜優れた地形適応力を持つ次世代産業用ロボット。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAM ===== -->
+<section class="program">
+  <div class="container">
+    <span class="section-label">PROGRAM</span>
+    <h2 class="section-title">セミナー内容<span class="accent">（予定）</span></h2>
+    <p class="section-lead">全80分のコンパクトなプログラムで、フィジカルAIの基礎から実務活用まで凝縮してお届けします。</p>
+
+    <div class="program-list">
+      <div class="program-item">
+        <div class="program-number">1</div>
+        <div class="program-content">
+          <div class="time">30分</div>
+          <div class="title">講演前半：フィジカルAIの概要</div>
+          <div class="note">フィジカルAIとは何か。最新技術動向とビジネスへのインパクトをわかりやすく解説します。</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-number">2</div>
+        <div class="program-content">
+          <div class="time">10分</div>
+          <div class="title">実機デモ：G1、Go2の説明</div>
+          <div class="note">人型ロボットUnitree G1・4足歩行ロボットUnitree Go2の実演デモ。目の前で動くロボットを体感できます。</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-number">3</div>
+        <div class="program-content">
+          <div class="time">30分</div>
+          <div class="title">講演後半：ロボットの導入と課題</div>
+          <div class="note">実際にビジネスへ導入する際のポイントと課題、今後の展望についてディスカッション。</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-number">4</div>
+        <div class="program-content">
+          <div class="time">10分</div>
+          <div class="title">質疑応答</div>
+          <div class="note">講師への質問や参加者同士の意見交換の時間を設けます。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFO ===== -->
+<section class="info">
+  <div class="container">
+    <span class="section-label">EVENT INFO</span>
+    <h2 class="section-title">開催概要</h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-label">📅 日時</div>
+        <div class="info-value">2025年 7月31日（金）</div>
+        <div class="info-value">15:00 ～ 17:00</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">👥 定員</div>
+        <div class="info-value">30名</div>
+        <div class="info-sub">事前申込制・先着順</div>
+      </div>
+      <div class="info-card full">
+        <div class="info-label">📍 会場</div>
+        <div class="info-value">セトウチアイベースBBスクエア</div>
+        <div class="info-sub">香川県高松市サポート2番1号　高松シンボルタワー タワー棟4・5階</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">💰 参加費</div>
+        <span class="free-badge">無料</span>
+        <div class="info-sub" style="margin-top:8px;">要事前申込</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">🏢 主催</div>
+        <div class="info-value">e-とびあ・かがわ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RELATED EVENT ===== -->
+<section class="related">
+  <div class="container">
+    <div class="related-inner">
+      <div class="related-badge">連動企画</div>
+      <div class="related-text">
+        <div class="title"><span class="date">翌日 8/1（金）〜</span> 夏イベ開催！</div>
+        <div class="desc">ロボット体験や展示など、楽しく学べるイベントを開催します！詳細は決まり次第ご案内します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="register">
+  <div class="container">
+    <h2>参加申込はこちら</h2>
+    <p>定員30名・先着順です。お早めにお申し込みください。</p>
+    <a href="mailto:info@e-topia-kagawa.jp" class="cta-btn">無料で申し込む</a>
+    <p class="cta-note">※ お申し込み後、確認メールをお送りします</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact">
+  <p style="color:var(--gray); margin-bottom:20px; font-size:0.95rem;">お申し込み・お問い合わせ</p>
+  <div class="contact-box">
+    <div class="org">e-とびあ・かがわ 事務局</div>
+    <div class="tel">📞 087-822-0111</div>
+    <div class="hours">受付時間 ／ 平日 9:00〜17:00</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 e-とびあ・かがわ All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
